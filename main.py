@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 import streamlit as st
 import spotipy
 from spotipy.oauth2 import SpotifyClientCredentials
@@ -19,7 +23,7 @@ st.set_page_config(
 st.sidebar.success("Select a page above")
 
 # Set up Spotify API client
-sp = spotipy.Spotify(auth_manager=SpotifyClientCredentials(client_id="REMOVED", client_secret="REMOVED"))
+sp = spotipy.Spotify(auth_manager=SpotifyClientCredentials(client_id=os.environ["CLIENT_ID"], client_secret=os.environ["CLIENT_SECRET"]))
 
 # Define keywords and their mappings to Spotify audio features
 keywords = {

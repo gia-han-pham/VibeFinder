@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 import streamlit as st
 import random
 import spotipy
@@ -8,7 +12,7 @@ from csvReader import TextToCSV  # Import the custom CSV reader
 import string_hasher_python  # Import the string hasher library
 
 # Initialize Spotify client
-client_credentials_manager = SpotifyClientCredentials(client_id='REMOVED', client_secret='REMOVED')
+client_credentials_manager = SpotifyClientCredentials(client_id=os.environ["CLIENT_ID"], client_secret=os.environ["CLIENT_SECRET"])
 sp = spotipy.Spotify(client_credentials_manager=client_credentials_manager)
 
 # Initialize session state variables
